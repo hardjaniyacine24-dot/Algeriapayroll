@@ -271,7 +271,51 @@ tabs = [
         self.build_settings()
 
 
-    def tree(self,parent,cols,headings,widths=None):
+            # Home dashboard
+        home = tk.Frame(self.home_tab, bg="#F4F7F4")
+        home.pack(fill="both", expand=True)
+
+        tk.Label(
+            home,
+            text="مرحباً بك في برنامج تسيير الأجور",
+            font=("Arial", 22, "bold"),
+            bg="#F4F7F4",
+            fg="#176B3A"
+        ).pack(pady=(35, 10))
+
+        tk.Label(
+            home,
+            text="Algeria Payroll",
+            font=("Arial", 14),
+            bg="#F4F7F4",
+            fg="#777777"
+        ).pack(pady=5)
+
+        cards = tk.Frame(home, bg="#F4F7F4")
+        cards.pack(fill="x", padx=20, pady=35)
+
+        items = [
+            ("إدارة العمال", 1),
+            ("الحضور والغياب", 2),
+            ("التسبيقات والخصومات", 3),
+            ("حساب الأجور", 4)
+        ]
+
+        for title, index in items:
+            tk.Button(
+                cards,
+                text=title,
+                command=lambda i=index: self.nb.select(i),
+                bg="#176B3A",
+                fg="white",
+                font=("Arial", 12, "bold"),
+                relief="flat",
+                padx=15,
+                pady=18,
+                cursor="hand2"
+            ).pack(fill="x", pady=7, padx=15)
+            
+def tree(self,parent,cols,headings,widths=None):
         wrap=ttk.Frame(parent);wrap.pack(fill="both",expand=True,pady=8)
         tv=ttk.Treeview(wrap,columns=cols,show="headings")
         for i,c in enumerate(cols):
