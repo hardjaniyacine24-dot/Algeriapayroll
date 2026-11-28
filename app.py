@@ -311,7 +311,42 @@ tabs = [
             bg="#F4F7F4",
             fg="#777777"
         ).pack(pady=5)
+        # Employee statistics
+        total_employees = len(self.store.employees(include_inactive=True))
+        active_employees = len(self.store.employees())
 
+        stats = tk.Frame(home, bg="#F4F7F4")
+        stats.pack(fill="x", padx=20, pady=15)
+
+        stats_items = [
+            (self.t("total_employees"), total_employees),
+            (self.t("active_employees"), active_employees)
+        ]
+
+        for label, value in stats_items:
+            card = tk.Frame(
+                stats,
+                bg="white",
+                highlightbackground="#D9E5DC",
+                highlightthickness=1
+            )
+            card.pack(side="right", fill="both", expand=True, padx=8)
+
+            tk.Label(
+                card,
+                text=str(value),
+                font=("Arial", 26, "bold"),
+                bg="white",
+                fg="#176B3A"
+            ).pack(pady=(15, 5))
+
+            tk.Label(
+                card,
+                text=label,
+                font=("Arial", 12, "bold"),
+                bg="white",
+                fg="#555555"
+            ).pack(pady=(0, 15))
         cards = tk.Frame(home, bg="#F4F7F4")
         cards.pack(fill="x", padx=20, pady=35)
 
