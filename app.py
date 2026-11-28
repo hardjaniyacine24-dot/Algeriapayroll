@@ -315,6 +315,14 @@ tabs = [
         total_employees = len(self.store.employees(include_inactive=True))
         active_employees = len(self.store.employees())
         inactive_employees = total_employees - active_employees
+        today = datetime.date.today()
+        attendance_rows = self.store.con.execute(
+            "SELECT value FROM attendance WHERE year=? AND month=?",
+            (today.year, today.month)
+        ).fetchall()
+
+        attendance_days = sum(row[0] for row in attendance_rows)
+        absence_days = sum(1 for row in attendance_rows if row[0] == 0)
         stats = tk.Frame(home, bg="#F4F7F4")
         stats.pack(fill="x", padx=20, pady=15)
 
