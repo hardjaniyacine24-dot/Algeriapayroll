@@ -232,7 +232,7 @@ class PayrollApp(tk.Tk):
 
         tk.Button(
             sidebar,
-            text="🏠 الصفحة الرئيسية",
+           text="🏠 " + self.t("home"),
             command=lambda: self.nb.select(0),
             bg="#F39A24",
             fg="white",
@@ -255,7 +255,7 @@ self.pay_tab = ttk.Frame(self.nb, padding=10)
 self.settings_tab = ttk.Frame(self.nb, padding=10)
 
 tabs = [
-    (self.home_tab, "الرئيسية"),
+    (self.home_tab, self.t("home")),
     (self.emp_tab, "employees"),
     (self.att_tab, "attendance"),
     (self.entry_tab, "entries"),
@@ -298,7 +298,7 @@ tabs = [
 
         tk.Label(
             home,
-            text="مرحباً بك في برنامج تسيير الأجور",
+            text=self.t("welcome"), 
             font=("Arial", 22, "bold"),
             bg="#F4F7F4",
             fg="#176B3A"
@@ -306,7 +306,7 @@ tabs = [
 
         tk.Label(
             home,
-            text="Algeria Payroll",
+            text=self.t("dashboard"),
             font=("Arial", 14),
             bg="#F4F7F4",
             fg="#777777"
@@ -316,11 +316,11 @@ tabs = [
         cards.pack(fill="x", padx=20, pady=35)
 
         items = [
-            ("إدارة العمال", 1),
-            ("الحضور والغياب", 2),
-            ("التسبيقات والخصومات", 3),
-            ("حساب الأجور", 4)
-        ]
+    (self.t("employees"), 1),
+    (self.t("attendance"), 2),
+    (self.t("entries"), 3),
+    (self.t("payroll"), 4)
+   ]    
 
         for title, index in items:
             tk.Button(
