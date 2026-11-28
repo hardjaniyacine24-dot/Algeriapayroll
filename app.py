@@ -323,6 +323,41 @@ tabs = [
 
         attendance_days = sum(row[0] for row in attendance_rows)
         absence_days = sum(1 for row in attendance_rows if row[0] == 0)
+                total_net_payroll = 0
+        rw = float(self.store.setting("cnas_worker")) / 100
+
+        for e in self.store.employees():
+            eid, name, job, hire, salary, active = e
+
+            att = self.store.con.execute(
+                "SELECT SUM(value) FROM attendance WHERE employee_id=? AND year=? AND month=?",
+                (eid, today.year, today.month)
+            ).fetchone()[0]
+
+            days = calendar.monthrange(today.year, today.month)[1]
+            worked = float(att) if att is not None else days
+            base = salary * min(1, worked / days)
+
+            entries = self.store.con.execute(
+                "SELECT kind, amount, subject_cnas, subject_irg FROM entries WHERE employee_id=? AND year=? AND month=?",
+                (eid, today.year, today.month)
+            ).fetchall()
+
+            bonus = sum(a for k, a, c, i in entries if k == "bonus")
+            cnas_bonus = sum(a for k, a, c, i in entries if k == "bonus" and c)
+            irg_bonus = sum(a for k, a, c, i in entries if k == "bonus" and i)
+            advances = sum(a for k, a, c, i in entries if k == "advance")
+            deductions = sum(a for k, a, c, i in entries if k == "deduction")
+
+            gross = base + bonus
+            cnas_base = base + cnas_bonus
+            cnas = round(cnas_base * rw, 2)
+            irg_base = max(0, base + irg_bonus - cnas)
+            irg = progressive_irg(irg_base)
+
+            net = round(gross - cnas - irg - advances - deductions, 2)
+            total_net_payroll += net
+
         stats = tk.Frame(home, bg="#F4F7F4")
         stats.pack(fill="x", padx=20, pady=15)
 
@@ -333,6 +368,7 @@ tabs = [
             ("أيام الحضور هذا الشهر", attendance_days),
             ("أيام الغياب هذا الشهر", absence_days)
         ]
+            ("إجمالي صافي الأجور", f"{total_net_payroll:,.2f} DA")
 
         for label, value in stats_items:
             card = tk.Frame(
