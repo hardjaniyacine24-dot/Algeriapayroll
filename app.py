@@ -44,7 +44,14 @@ I18N = {
   "all":"الكل", "search":"بحث", "backup":"نسخ احتياطي", "about":"حول البرنامج",
   "attendance_help":"أدخل 1 للحضور، 0 للغياب، 0.5 لنصف يوم، 0.25 لربع يوم.",
   "tax_warning":"الحسابات الضريبية والاجتماعية قابلة للتهيئة ويجب مراجعتها مع مختص أجور جزائري قبل اعتماد الرواتب.",
-  "no_data":"لا توجد بيانات", "close":"إغلاق"
+  "home":"الرئيسية",
+"dashboard":"لوحة القيادة",
+"welcome":"مرحباً بك في برنامج تسيير الأجور",
+"total_employees":"إجمالي العمال",
+"active_employees":"العمال النشطون",
+"attendance_summary":"ملخص الحضور والغياب",
+"total_payroll":"إجمالي الأجور",
+"no_data":"لا توجد بيانات", "close":"إغلاق"
  },
  "EN": {
   "title":"Algerian Payroll System", "employees":"Employees", "attendance":"Attendance",
@@ -66,7 +73,14 @@ I18N = {
   "all":"All", "search":"Search", "backup":"Backup", "about":"About",
   "attendance_help":"Enter 1 present, 0 absent, 0.5 half day, 0.25 quarter day.",
   "tax_warning":"Tax and social calculations are configurable. Verify with an Algerian payroll specialist before payment.",
-  "no_data":"No data", "close":"Close"
+  "home":"Home",
+"dashboard":"Dashboard",
+"welcome":"Welcome to Algerian Payroll",
+"total_employees":"Total employees",
+"active_employees":"Active employees",
+"attendance_summary":"Attendance summary",
+"total_payroll":"Total payroll",
+"no_data":"No data", "close":"Close"
  },
  "FR": {
   "title":"Gestion de paie - Algérie", "employees":"Employés", "attendance":"Présence",
@@ -88,7 +102,14 @@ I18N = {
   "all":"Tous", "search":"Recherche", "backup":"Sauvegarde", "about":"À propos",
   "attendance_help":"Saisir 1 présent, 0 absent, 0.5 demi-journée, 0.25 quart de journée.",
   "tax_warning":"Les calculs fiscaux et sociaux doivent être vérifiés par un spécialiste algérien avant paiement.",
-  "no_data":"Aucune donnée", "close":"Fermer"
+  "home":"Accueil",
+"dashboard":"Tableau de bord",
+"welcome":"Bienvenue dans le système de gestion de paie",
+"total_employees":"Nombre total d'employés",
+"active_employees":"Employés actifs",
+"attendance_summary":"Résumé des présences et absences",
+"total_payroll":"Total des salaires",
+"no_data":"Aucune donnée", "close":"Fermer"
  }
 }
 
