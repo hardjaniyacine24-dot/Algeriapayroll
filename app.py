@@ -326,11 +326,13 @@ tabs = [
         stats = tk.Frame(home, bg="#F4F7F4")
         stats.pack(fill="x", padx=20, pady=15)
 
-        stats_items = [
-    (self.t("total_employees"), total_employees),
-    (self.t("active_employees"), active_employees),
-    ("العمال غير النشطين", inactive_employees)
-]
+                stats_items = [
+            (self.t("total_employees"), total_employees),
+            (self.t("active_employees"), active_employees),
+            ("العمال غير النشطين", inactive_employees),
+            ("أيام الحضور هذا الشهر", attendance_days),
+            ("أيام الغياب هذا الشهر", absence_days)
+        ]
 
         for label, value in stats_items:
             card = tk.Frame(
