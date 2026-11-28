@@ -226,18 +226,21 @@ class PayrollApp(tk.Tk):
         self.nb.pack(fill="both", expand=True)
 
         self.emp_tab = ttk.Frame(self.nb, padding=10)
-        self.att_tab = ttk.Frame(self.nb, padding=10)
-        self.entry_tab = ttk.Frame(self.nb, padding=10)
-        self.pay_tab = ttk.Frame(self.nb, padding=10)
-        self.settings_tab = ttk.Frame(self.nb, padding=10)
+        self.home_tab = ttk.Frame(self.nb, padding=10)
+self.emp_tab = ttk.Frame(self.nb, padding=10)
+self.att_tab = ttk.Frame(self.nb, padding=10)
+self.entry_tab = ttk.Frame(self.nb, padding=10)
+self.pay_tab = ttk.Frame(self.nb, padding=10)
+self.settings_tab = ttk.Frame(self.nb, padding=10)
 
-        tabs = [
-            (self.emp_tab, "employees"),
-            (self.att_tab, "attendance"),
-            (self.entry_tab, "entries"),
-            (self.pay_tab, "payroll"),
-            (self.settings_tab, "settings")
-        ]
+tabs = [
+    (self.home_tab, "الرئيسية"),
+    (self.emp_tab, "employees"),
+    (self.att_tab, "attendance"),
+    (self.entry_tab, "entries"),
+    (self.pay_tab, "payroll"),
+    (self.settings_tab, "settings")
+]
 
         for tab, key in tabs:
             self.nb.add(tab, text=self.t(key))
