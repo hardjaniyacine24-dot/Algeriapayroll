@@ -209,6 +209,19 @@ class PayrollApp(tk.Tk):
             font=("Arial", 15, "bold")
         ).pack(pady=(25, 20))
 
+        tk.Button(
+            sidebar,
+            text="🏠 الصفحة الرئيسية",
+            command=lambda: self.nb.select(0),
+            bg="#F39A24",
+            fg="white",
+            relief="flat",
+            font=("Arial", 11, "bold"),
+            pady=12,
+            cursor="hand2"
+        ).pack(fill="x", padx=12, pady=8)
+
+
         self.nb = ttk.Notebook(content)
         self.nb.pack(fill="both", expand=True)
 
