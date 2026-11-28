@@ -314,14 +314,15 @@ tabs = [
         # Employee statistics
         total_employees = len(self.store.employees(include_inactive=True))
         active_employees = len(self.store.employees())
-
+        inactive_employees = total_employees - active_employees
         stats = tk.Frame(home, bg="#F4F7F4")
         stats.pack(fill="x", padx=20, pady=15)
 
         stats_items = [
-            (self.t("total_employees"), total_employees),
-            (self.t("active_employees"), active_employees)
-        ]
+    (self.t("total_employees"), total_employees),
+    (self.t("active_employees"), active_employees),
+    ("العمال غير النشطين", inactive_employees)
+]
 
         for label, value in stats_items:
             card = tk.Frame(
