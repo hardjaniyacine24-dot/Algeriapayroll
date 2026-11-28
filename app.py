@@ -189,13 +189,71 @@ class PayrollApp(tk.Tk):
         cb=ttk.Combobox(top,textvariable=self.lang_var,values=["AR","EN","FR"],width=5,state="readonly")
         cb.pack(side="left");cb.bind("<<ComboboxSelected>>",self.change_lang)
         ttk.Button(top,text=self.t("backup"),command=self.backup).pack(side="left",padx=10)
-        self.nb=ttk.Notebook(self);self.nb.pack(fill="both",expand=True,padx=12,pady=8)
-        self.emp_tab=ttk.Frame(self.nb,padding=10);self.att_tab=ttk.Frame(self.nb,padding=10)
-        self.entry_tab=ttk.Frame(self.nb,padding=10);self.pay_tab=ttk.Frame(self.nb,padding=10)
-        self.settings_tab=ttk.Frame(self.nb,padding=10)
-        for tab,key in [(self.emp_tab,"employees"),(self.att_tab,"attendance"),(self.entry_tab,"entries"),(self.pay_tab,"payroll"),(self.settings_tab,"settings")]:
-            self.nb.add(tab,text=self.t(key))
-        self.build_employees();self.build_attendance();self.build_entries();self.build_payroll();self.build_settings()
+        
+        # Main dashboard navigation
+        main = ttk.Frame(self)
+        main.pack(fill="both", expand=True, padx=12, pady=8)
+
+        sidebar = tk.Frame(main, bg="#176B3A", width=210)
+        sidebar.pack(side="right", fill="y")
+        sidebar.pack_propagate(False)
+
+        content = ttk.Frame(main, padding=12)
+        content.pack(side="right", fill="both", expand=True)
+
+        tk.Label(
+            sidebar,
+            text="Algeria Payroll",
+            bg="#176B3A",
+            fg="white",
+            font=("Arial", 15, "bold")
+        ).pack(pady=(25, 20))
+
+        self.nb = ttk.Notebook(content)
+        self.nb.pack(fill="both", expand=True)
+
+        self.emp_tab = ttk.Frame(self.nb, padding=10)
+        self.att_tab = ttk.Frame(self.nb, padding=10)
+        self.entry_tab = ttk.Frame(self.nb, padding=10)
+        self.pay_tab = ttk.Frame(self.nb, padding=10)
+        self.settings_tab = ttk.Frame(self.nb, padding=10)
+
+        tabs = [
+            (self.emp_tab, "employees"),
+            (self.att_tab, "attendance"),
+            (self.entry_tab, "entries"),
+            (self.pay_tab, "payroll"),
+            (self.settings_tab, "settings")
+        ]
+
+        for tab, key in tabs:
+            self.nb.add(tab, text=self.t(key))
+
+        def navigate(index):
+            self.nb.select(index)
+
+        for index, (tab, key) in enumerate(tabs):
+            tk.Button(
+                sidebar,
+                text=self.t(key),
+                command=lambda i=index: navigate(i),
+                bg="#25834B",
+                fg="white",
+                activebackground="#F39A24",
+                activeforeground="white",
+                relief="flat",
+                font=("Arial", 11, "bold"),
+                padx=8,
+                pady=12,
+                cursor="hand2"
+            ).pack(fill="x", padx=12, pady=5)
+
+        self.build_employees()
+        self.build_attendance()
+        self.build_entries()
+        self.build_payroll()
+        self.build_settings()
+
 
     def tree(self,parent,cols,headings,widths=None):
         wrap=ttk.Frame(parent);wrap.pack(fill="both",expand=True,pady=8)
