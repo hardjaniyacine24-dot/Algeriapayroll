@@ -381,19 +381,29 @@ tabs = [
             (self.t("absence_days"), absence_days),
             (self.t("net_payroll"), f"{total_net_payroll:,.2f} DA")
         ]
-        for label, value in stats_items:
+                for col in range(3):
+            stats.grid_columnconfigure(col, weight=1)
+
+        for i, (label, value) in enumerate(stats_items):
             card = tk.Frame(
                 stats,
                 bg="white",
                 highlightbackground="#D9E5DC",
                 highlightthickness=1
             )
-            card.pack(side="right", fill="both", expand=True, padx=8)
+
+            card.grid(
+                row=i // 3,
+                column=2 - (i % 3),
+                sticky="nsew",
+                padx=8,
+                pady=8
+            )
 
             tk.Label(
                 card,
                 text=str(value),
-                font=("Arial", 26, "bold"),
+                font=("Arial", 22, "bold"),
                 bg="white",
                 fg="#176B3A"
             ).pack(pady=(15, 5))
@@ -401,9 +411,10 @@ tabs = [
             tk.Label(
                 card,
                 text=label,
-                font=("Arial", 12, "bold"),
+                font=("Arial", 11, "bold"),
                 bg="white",
-                fg="#555555"
+                fg="#555555",
+                wraplength=180
             ).pack(pady=(0, 15))
         cards = tk.Frame(home, bg="#F4F7F4")
         cards.pack(fill="x", padx=20, pady=35)
