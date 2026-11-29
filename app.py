@@ -203,6 +203,8 @@ class PayrollApp(tk.Tk):
         self.protocol("WM_DELETE_WINDOW",self.on_close)
 
     def t(self,k): return I18N[self.lang].get(k,k)
+    def refresh_dashboard(self):
+    self.build()    
     def build(self):
         for w in self.winfo_children():w.destroy()
         top=ttk.Frame(self,padding=10);top.pack(fill="x")
