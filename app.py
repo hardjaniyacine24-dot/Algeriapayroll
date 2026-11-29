@@ -374,6 +374,7 @@ tabs = [
 
         stats = tk.Frame(home, bg="#F4F7F4")
         stats.pack(fill="x", padx=20, pady=15)
+        ttk.Button(home, text="تحديث الإحصائيات", command=self.refresh_dashboard).pack(anchor="e", padx=20)
 
                         stats_items = [
             (self.t("total_employees"), total_employees),
