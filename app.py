@@ -385,9 +385,18 @@ tabs = [
             stats.grid_columnconfigure(col, weight=1)
 
         for i, (label, value) in enumerate(stats_items):
+                        if i == 4:
+                card_bg = "#FBEDEC"
+                value_color = "#B5473D"
+            elif i == 5:
+                card_bg = "#FFF5DF"
+                value_color = "#986B18"
+            else:
+                card_bg = "white"
+                value_color = "#176B3A"
             card = tk.Frame(
                 stats,
-                bg="white",
+                bg=card_bg,
                 highlightbackground="#D9E5DC",
                 highlightthickness=1
             )
@@ -403,16 +412,14 @@ tabs = [
             tk.Label(
                 card,
                 text=str(value),
-                font=("Arial", 22, "bold"),
-                bg="white",
-                fg="#176B3A"
+                font=("Arial", "
             ).pack(pady=(15, 5))
 
             tk.Label(
                 card,
                 text=label,
                 font=("Arial", 11, "bold"),
-                bg="white",
+                bg=card_bg, 
                 fg="#555555",
                 wraplength=180
             ).pack(pady=(0, 15))
@@ -431,8 +438,8 @@ tabs = [
                 cards,
                 text=title,
                 command=lambda i=index: self.nb.select(i),
-                bg="#176B3A",
-                fg="white",
+                fg=value_color
+                bg=card_bg,
                 font=("Arial", 12, "bold"),
                 relief="flat",
                 padx=15,
