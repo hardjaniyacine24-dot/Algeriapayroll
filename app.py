@@ -50,6 +50,10 @@ I18N = {
 "total_employees":"إجمالي العمال",
 "active_employees":"العمال النشطون",
 "attendance_summary":"ملخص الحضور والغياب",
+"inactive_employees":"العمال غير النشطين",
+"attendance_days":"أيام الحضور هذا الشهر",
+"absence_days":"أيام الغياب هذا الشهر",
+"net_payroll":"إجمالي صافي الأجور",     
 "total_payroll":"إجمالي الأجور",
 "no_data":"لا توجد بيانات", "close":"إغلاق"
  },
@@ -79,6 +83,10 @@ I18N = {
 "total_employees":"Total employees",
 "active_employees":"Active employees",
 "attendance_summary":"Attendance summary",
+"inactive_employees":"Inactive employees",
+"attendance_days":"Attendance days this month",
+"absence_days":"Absence days this month",
+"net_payroll":"Total net payroll",     
 "total_payroll":"Total payroll",
 "no_data":"No data", "close":"Close"
  },
@@ -109,6 +117,10 @@ I18N = {
 "active_employees":"Employés actifs",
 "attendance_summary":"Résumé des présences et absences",
 "total_payroll":"Total des salaires",
+ "inactive_employees":"Employés inactifs",
+"attendance_days":"Jours de présence ce mois",
+"absence_days":"Jours d'absence ce mois",
+"net_payroll":"Total net des salaires",    
 "no_data":"Aucune donnée", "close":"Fermer"
  }
 }
