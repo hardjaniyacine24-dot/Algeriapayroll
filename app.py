@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# أمر التجميع والتحويل إلى ملف exe (يُكتب في نافذة CMD وليس هنا):
+# pyinstaller --onefile --windowed --name "PayrollPro" --add-data "Amiri-Regular.ttf;." --hidden-import=matplotlib.backends.backend_tkagg --hidden-import=fpdf --hidden-import=arabic_reshaper --hidden-import=bidi app.py
+
 """Algerian Payroll Pro | Python 3.10+ | Tkinter | SQLite | FPDF | Matplotlib"""
 import os
 import sys
@@ -237,7 +240,7 @@ class PayrollApp(tk.Tk):
         if self.lang not in I18N: self.lang = "AR"
         
         self.title(I18N[self.lang]["title"])
-        self.geometry("1300x850") # تكبير النافذة قليلاً لاستيعاب الرسوم البيانية
+        self.geometry("1300x850")
         self.minsize(1100, 750)
         
         self.bg_color = "#F4F7F6"
@@ -324,31 +327,25 @@ class PayrollApp(tk.Tk):
             btn.bind("<Enter>", lambda e, b=btn: b.configure(bg="#334155"))
             btn.bind("<Leave>", lambda e, b=btn: b.configure(bg=self.sidebar_color))
 
-        self.build_home() # استدعاء لوحة التحكم الجديدة
+        self.build_home()
         self.build_employees()
         self.build_attendance()
         self.build_entries()
         self.build_payroll()
         self.build_settings()
 
-    # ==========================================
-    # لوحة التحكم المتقدمة (Advanced Dashboard)
-    # ==========================================
     def build_home(self):
         today = datetime.date.today()
         m, y = today.month, today.year
         days_in_month = calendar.monthrange(y, m)[1]
         
-        # العنوان
         title_frame = tk.Frame(self.home_tab, bg="white")
         title_frame.pack(fill="x", padx=20, pady=(20, 10))
         tk.Label(title_frame, text=self.t("dashboard"), font=("Segoe UI", 20, "bold"), bg="white", fg=self.sidebar_color).pack(side="right")
 
-        # 1. البطاقات الإحصائية العلوية
         stats_frame = tk.Frame(self.home_tab, bg="white")
         stats_frame.pack(fill="x", padx=20, pady=10)
         
-        # حساب إحصائيات الشهر الحالي
         total_cnas_comp = 0
         total_irg = 0
         active_emps = self.store.employees()
@@ -357,7 +354,7 @@ class PayrollApp(tk.Tk):
         
         for emp in active_emps:
             salary = emp[4]
-            base = salary # تبسيط لحساب تقديري سريع
+            base = salary 
             cnas = base * w_rate
             irg = progressive_irg(max(0, base - cnas))
             total_cnas_comp += (base * c_rate)
@@ -377,14 +374,13 @@ class PayrollApp(tk.Tk):
             tk.Label(card, text=str(val), font=("Segoe UI", 20, "bold"), bg="white", fg=color).pack(pady=(15, 5))
             tk.Label(card, text=label, font=("Segoe UI", 11, "bold"), bg="white", fg="#64748B").pack(pady=(0, 15))
 
-        # 2. الرسوم البيانية (Matplotlib)
         charts_frame = tk.Frame(self.home_tab, bg="white")
         charts_frame.pack(fill="both", expand=True, padx=20, pady=10)
         charts_frame.grid_columnconfigure(0, weight=1)
         charts_frame.grid_columnconfigure(1, weight=1)
         charts_frame.grid_rowconfigure(0, weight=1)
 
-        # --- الرسم البياني الأول: الحضور والغياب اليومي ---
+        # Chart 1: Attendance
         chart1_frame = tk.Frame(charts_frame, bg="white", highlightbackground="#E2E8F0", highlightthickness=1)
         chart1_frame.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
         
@@ -410,7 +406,7 @@ class PayrollApp(tk.Tk):
         canvas1.draw()
         canvas1.get_tk_widget().pack(fill="both", expand=True, padx=5, pady=5)
 
-        # --- الرسم البياني الثاني: كتلة الأجور التراكمية ---
+        # Chart 2: Cumulative Payroll
         chart2_frame = tk.Frame(charts_frame, bg="white", highlightbackground="#E2E8F0", highlightthickness=1)
         chart2_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         
@@ -418,7 +414,6 @@ class PayrollApp(tk.Tk):
         fig2.patch.set_facecolor('white')
         ax2 = fig2.add_subplot(111)
         
-        # حساب الأجر اليومي التقديري
         total_daily_base = sum(emp[4] for emp in active_emps) / days_in_month if active_emps else 0
         current_day = today.day if today.month == m and today.year == y else days_in_month
         
@@ -437,7 +432,7 @@ class PayrollApp(tk.Tk):
         canvas2.draw()
         canvas2.get_tk_widget().pack(fill="both", expand=True, padx=5, pady=5)
 
-        # 3. جدول العمال الأكثر غياباً
+        # Most Absent Table
         absent_frame = tk.Frame(self.home_tab, bg="white", highlightbackground="#E2E8F0", highlightthickness=1)
         absent_frame.pack(fill="x", padx=30, pady=(10, 20))
         tk.Label(absent_frame, text=self.t("most_absent"), font=("Segoe UI", 12, "bold"), bg="white", fg="#EF4444").pack(anchor="e", padx=10, pady=10)
@@ -462,9 +457,6 @@ class PayrollApp(tk.Tk):
         
         ttk.Button(self.home_tab, text=self.t("refresh"), command=self.refresh_dashboard).pack(anchor="e", padx=30, pady=10)
 
-    # ==========================================
-    # باقي الدوال (لم يتم تغييرها)
-    # ==========================================
     def month_net_total(self, year, month):
         total = 0.0
         worker_rate = float(self.store.setting("cnas_worker")) / 100
@@ -645,7 +637,7 @@ class PayrollApp(tk.Tk):
                 self.store.con.execute("""INSERT INTO attendance(employee_id,year,month,day,value) VALUES(?,?,?,?,?)
                     ON CONFLICT(employee_id,year,month,day) DO UPDATE SET value=excluded.value""", (eid, y, m, d, v))
             self.refresh_attendance()
-            self.refresh_dashboard() # تحديث لوحة التحكم بعد تسجيل الحضور
+            self.refresh_dashboard()
         except Exception as e:
             messagebox.showerror("Error", self.t("required"))
 
@@ -902,7 +894,7 @@ class PayrollApp(tk.Tk):
                 for k, v in self.pay_vars.items(): self.store.set_setting(k, v.get())
                 for k, v in self.rate_vars.items(): self.store.set_setting(k, float(v.get()))
             messagebox.showinfo("", self.t("saved"))
-            self.refresh_dashboard() # تحديث لوحة التحكم بعد تغيير الإعدادات
+            self.refresh_dashboard()
         except Exception as e:
             messagebox.showerror("Error", f"Invalid data: {e}")
 
