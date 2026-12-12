@@ -19,14 +19,14 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install PyInstaller
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller
+          python -m pip install pyinstaller fpdf2 arabic-reshaper python-bidi matplotlib
 
       - name: Build application
         run: |
-          pyinstaller --noconfirm --clean --windowed --onefile --name AlgeriaPayroll --add-data "logo.png;." app.py
+          python -m PyInstaller --noconfirm --clean --windowed --onefile --name AlgeriaPayroll --add-data "logo.png;." --add-data "Amiri-Regular.ttf;." --hidden-import=arabic_reshaper --hidden-import=bidi.algorithm --hidden-import=matplotlib.backends.backend_tkagg --collect-all matplotlib app.py
 
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
